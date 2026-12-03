@@ -22,18 +22,18 @@
 	},
 	"dependencies": {
 		"clsx": "^2.1.1",
-		"i18next": "27.1.0",
+		"i18next": "27.2.10",
 		"i18next-browser-languagedetector": "8.3.1",
 		"lucide-react": "1.70.0",
 		"picomatch": "4.0.7",
-		"postcss": "8.5.33",
+		"postcss": "8.5.34",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"react-i18next": "18.0.3",
 		"react-router": "8.5.3",
 		"rollup": "4.68.7",
-		"tailwind-merge": "3.7.1",
-		"undici": "8.13.1"
+		"tailwind-merge": "3.7.2",
+		"undici": "8.14.0"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.9",
@@ -41,7 +41,7 @@
 		"@tailwindcss/vite": "4.3.5",
 		"@testing-library/jest-dom": "7.0.1",
 		"@testing-library/react": "^16.3.3",
-		"@types/node": "26.6.6",
+		"@types/node": "26.6.11",
 		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
 		"@vitejs/plugin-react-swc": "4.3.3",
@@ -50,7 +50,7 @@
 		"jsdom": "31.0.1",
 		"tailwindcss": "4.3.5",
 		"typescript": "7.0.2",
-		"vite": "8.3.8",
+		"vite": "8.4.0",
 		"vitest": "5.1.2",
 		"wrangler": "4.156.0"
 	},
@@ -59,10 +59,11 @@
 	],
 	"overrides": {
 		"nanoid": "^3.3.18",
-		"postcss": "^8.5.33",
+		"postcss": "^8.5.34",
 		"sharp": "^0.35.5",
 		"source-map-js": "^1.2.2",
-		"undici": "^8.13.1"
+		"undici": "^8.14.0",
+		"ws": "^8.23.0"
 	},
 	"lint-staged": {
 		"*.{ts,tsx,js,jsx,json,css}": [
