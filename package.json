@@ -62,7 +62,8 @@
 		"postcss": "^8.5.34",
 		"sharp": "^0.35.5",
 		"source-map-js": "^1.2.2",
-		"undici": "^8.14.0"
+		"undici": "^8.14.0",
+		"ws": "^8.23.0"
 	},
 	"lint-staged": {
 		"*.{ts,tsx,js,jsx,json,css}": [
