@@ -63,7 +63,7 @@ bun run build
 bun run preview
 ```
 
-静态产物在 `dist/`。[wrangler.toml](wrangler.toml)配置 Cloudflare Worker 和 React Router 所需的 `index.html` 回退。Vite 在开发时提供 `/api/live`，构建时将版本信息写入 `dist/api/live`；[worker.ts](worker.ts)在生产中为该状态接口设置 JSON 和 `no-store` 响应头，其余请求交给静态资源服务。
+构建使用 `cf build`（`@cloudflare/vite-plugin`），产出 Build Output v1 到 `.cloudflare/output/`。[cloudflare.config.ts](cloudflare.config.ts) 配置 Cloudflare Worker 和 React Router 所需的 `index.html` 回退。Vite 在开发时提供 `/api/live`，构建时将版本信息写入 `.cloudflare/output/v1/workers/default/assets/api/live`；[worker.ts](worker.ts) 在生产中为该状态接口设置 JSON 和 `no-store` 响应头，其余请求交给静态资源服务。
 
 ## 测试
 

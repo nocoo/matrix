@@ -63,7 +63,7 @@ bun run build
 bun run preview
 ```
 
-Static output goes to `dist/`. Configure an `index.html` fallback for React Router when deploying. [wrangler.toml](../wrangler.toml) includes Cloudflare Workers static-asset configuration. `/api/live` is a Vite development-server status endpoint and is not provided by the production static site.
+Builds run via `cf build` (`@cloudflare/vite-plugin`), emitting Build Output v1 to `.cloudflare/output/`. [cloudflare.config.ts](../cloudflare.config.ts) configures the Cloudflare Worker and React Router `index.html` fallback. Vite serves `/api/live` in dev and emits version metadata to `.cloudflare/output/v1/workers/default/assets/api/live` on build; [worker.ts](../worker.ts) serves it with JSON and `no-store` headers in production while delegating all other requests to static assets.
 
 ## Tests
 

@@ -28,3 +28,10 @@ playwright/.cache/
 *.sln
 *.sw?
 bg.jpg
+
+# cloudflare files
+.cloudflare/
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example

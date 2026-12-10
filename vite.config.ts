@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { cloudflare } from "@cloudflare/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react-swc";
 import { defineConfig, type Plugin } from "vite";
@@ -22,6 +23,9 @@ function liveEndpointPlugin(): Plugin {
 			});
 		},
 		generateBundle() {
+			if (this.environment?.name && this.environment.name !== "client") {
+				return;
+			}
 			this.emitFile({
 				type: "asset",
 				fileName: "api/live",
@@ -43,7 +47,7 @@ export default defineConfig(() => ({
 			overlay: false,
 		},
 	},
-	plugins: [tailwindcss(), react(), liveEndpointPlugin()],
+	plugins: [tailwindcss(), react(), liveEndpointPlugin(), cloudflare()],
 	resolve: {
 		alias: {
 			"@": path.resolve(__dirname, "./src"),

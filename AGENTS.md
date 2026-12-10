@@ -5,8 +5,8 @@ Docs: [README](README.md) · [Design & Release](docs/01-design-contract.md) · [
 
 ## Commands & Pitfalls
 
-- Local dev: `https://matrix.dev.hexly.ai` (`localhost:7013`); no accounts or env vars needed.
-- Unit tests: mock animated text/rain (`ScrambleText`, `DecodingText`, `TypewriterText`, `MatrixRain`); `bun run test:e2e` targets `dist/`.
+- Local dev: `https://matrix.dev.hexly.ai` (`localhost:7013`); no accounts or env vars needed. Cloudflare CLI (`cf@1.0.0`) commands: `bun run dev` / `cf dev` (local dev via `@cloudflare/vite-plugin`), `bun run cf:typegen` (`cf workers types` -> `.cloudflare/types/index.d.ts`), `bun run build` (`cf build` -> `.cloudflare/output`), `bun run deploy:check` (`cf deploy --prebuilt --dry-run`), `bun run deploy` (`cf deploy --prebuilt`).
+- Unit tests: mock animated text/rain (`ScrambleText`, `DecodingText`, `TypewriterText`, `MatrixRain`); `bun run test:e2e` targets `.cloudflare/output` via `vite preview`.
 - Hooks (`bun run prepare`): `bun run gate:l1-self-test` probes pre-commit isolation (`L1_PRECOMMIT_TIMEOUT_SEC`, default `30`s).
 - Pre-push pitfall: `.husky/pre-push` omits `set -e`, so `osv-scanner` can mask prior failures ([quality gates](docs/02-quality-gates.md)).
 
@@ -18,7 +18,7 @@ Docs: [README](README.md) · [Design & Release](docs/01-design-contract.md) · [
 - Use `MatrixSelect` (no `<select>`); preserve portals, `MatrixButton` `forwardRef`, and `default/header/small` sizes ([design](docs/01-design-contract.md)).
 - Tailwind v4 uses `@tailwindcss/vite` and `@theme` in `src/index.css` (no `tailwind.config.ts`); preserve Matrix tokens and sidebar treatment.
 - Root `package.json` is the sole displayed version via `__APP_VERSION__` (`vite.config.ts`, mirrored in `vitest.config.ts`).
-- `/api/live` is served by Vite in dev, emitted to `dist/api/live`, and returned as `no-store` JSON by `worker.ts` with SPA fallback (`wrangler.toml`).
+- `/api/live` is served by Vite in dev, emitted to `.cloudflare/output/v1/workers/default/assets/api/live` by `cf build`, and returned as `no-store` JSON by `worker.ts` with SPA fallback ([cloudflare.config.ts](cloudflare.config.ts)).
 - `main` push deploys `theme-matrix` ([pipeline.yml](.github/workflows/pipeline.yml), `matrix.hexly.ai`); authorized releases sync changelog and tag `vX.Y.Z`.
 
 ## Quality Exceptions
