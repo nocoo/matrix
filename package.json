@@ -29,7 +29,7 @@
 		"i18next-browser-languagedetector": "8.3.1",
 		"lucide-react": "1.70.0",
 		"picomatch": "4.0.7",
-		"postcss": "8.5.34",
+		"postcss": "8.5.35",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"react-i18next": "18.0.3",
