@@ -50,7 +50,7 @@
 		"@types/react-dom": "19.3.0",
 		"@vitejs/plugin-react-swc": "4.3.3",
 		"@vitest/coverage-v8": "5.1.2",
-		"cf": "1.0.0",
+		"cf": "1.1.0",
 		"husky": "^9.1.7",
 		"jsdom": "31.0.1",
 		"tailwindcss": "4.3.5",
