@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.9] - 2026-12-19
+
+### Changed
+
+- Migrate linting, formatting, typechecking, unit tests, and Git hooks from Biome, Vitest, jsdom, Husky, lint-staged, and `tsc` to Bun 1.5 native tooling (`bun fmt`, `bun lint`, `bun check`, `bun test`, `bunfig.toml`, and `.githooks/`).
+- Bump `packageManager` and CI Bun runtime to `1.5.0`, and pin `nocoo/base-ci` workflows and actions to `v2026.28`.
+- Update `tsconfig.test.json`, unit test imports, formatting, and quality gate scripts (`scripts/l1-index-gate.sh`, `scripts/l1-gate-self-test.sh`).
+
 ## [1.3.8] - 2026-12-18
 
 ### Changed
