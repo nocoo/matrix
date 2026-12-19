@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import {
 	classifyDirection as accountsClassifyDirection,
-	formatSignedAmount as accountsFormatSignedAmount,
 	computeActivitySummary,
+	formatSignedAmount as accountsFormatSignedAmount,
 } from "@/models/accounts";
 import { classifyDirection, formatSignedAmount } from "@/models/amount";
 import { computeUtilization, deriveColorScheme, formatBalance } from "@/models/card-showcase";

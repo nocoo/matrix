@@ -2,6 +2,7 @@
 // Composes model logic with data source — View consumes this hook only.
 
 import { useCallback, useMemo } from "react";
+
 import { creditCards } from "@/data/mock";
 import type { CardColorScheme } from "@/models/card-showcase";
 import { computeUtilization, deriveColorScheme, formatBalance } from "@/models/card-showcase";

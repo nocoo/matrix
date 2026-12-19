@@ -78,7 +78,7 @@ Run one test file:
 bun run test src/test/components/MatrixButton.test.tsx
 ```
 
-Tests use Vitest, jsdom, and Testing Library. Run `bun run test:coverage` for a report on reusable UI components and `src/lib/` utilities. There is currently no separate API or browser end-to-end test entry point.
+Tests use Bun Test. Run `bun run test:coverage` for a report on `src/lib/`, `src/models/`, and `src/components/ui/matrix-utils.ts`. Run `bun run test:e2e` for Playwright browser smoke tests.
 
 ## Stack
 
@@ -92,7 +92,7 @@ Tests use Vitest, jsdom, and Testing Library. Run `bun run test:coverage` for a 
 | Application and routing | React, TypeScript, React Router                                                   |
 | Visuals and charts      | Tailwind CSS, native SVG / Canvas, Lucide                                         |
 | Localization            | i18next, react-i18next                                                            |
-| Development and hosting | Vite / SWC, Bun, Biome, Vitest, Testing Library, Cloudflare Workers static assets |
+| Development and hosting | Vite / SWC, Bun (`bun check` / `bun lint` / `bun fmt` / `bun test`), Cloudflare Workers static assets |
 
 ## Documentation
 

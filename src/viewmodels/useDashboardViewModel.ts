@@ -2,6 +2,7 @@
 // Composes multiple data domains into a single hook for the view layer.
 
 import { useMemo } from "react";
+
 import { accounts, analyticsTrend, budgets, goals, monthlyFlow, walletActivity } from "@/data/mock";
 import { classifyDirection, computeActivitySummary, formatSignedAmount } from "@/models/accounts";
 import type { HeatmapCell } from "@/models/pixel-heatmap";

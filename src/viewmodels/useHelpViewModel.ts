@@ -2,6 +2,7 @@
 // Composes model logic with data source — View consumes this hook only.
 
 import { useMemo } from "react";
+
 import { faqs } from "@/data/mock";
 import { faqCount, filterFAQs } from "@/models/help";
 

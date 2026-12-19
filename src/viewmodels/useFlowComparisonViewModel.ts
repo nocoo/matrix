@@ -2,6 +2,7 @@
 // Composes model logic with data source — View consumes this hook only.
 
 import { useMemo } from "react";
+
 import { monthlyFlow } from "@/data/mock";
 import type { FlowSummary, NetFlowEntry } from "@/models/flow-comparison";
 import { computeFlowSummary, deriveNetFlow } from "@/models/flow-comparison";

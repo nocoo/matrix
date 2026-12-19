@@ -2,6 +2,7 @@
 // Composes model logic with data source — View consumes this hook only.
 
 import { useMemo } from "react";
+
 import { budgets, monthlyBudgetData } from "@/data/mock";
 import { CHART_COLORS } from "@/lib/palette";
 import { computeProgressPercent, computeProgressSummary } from "@/models/progress-tracking";

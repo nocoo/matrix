@@ -2,6 +2,7 @@
 // Composes model logic with data source — View consumes this hook only.
 
 import { useMemo } from "react";
+
 import { accounts, walletActivity } from "@/data/mock";
 import { classifyDirection, computeActivitySummary, formatSignedAmount } from "@/models/accounts";
 

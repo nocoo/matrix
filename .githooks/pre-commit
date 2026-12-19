@@ -1,18 +1,17 @@
+#!/usr/bin/env bash
 # === Quality Gate: pre-commit ===
-# L1 + G1: checks the Git index snapshot, not the working tree.
-set -e
-command -v git >/dev/null 2>&1 || {
-	echo "pre-commit: git is required" >&2
-	exit 1
-}
-command -v bun >/dev/null 2>&1 || {
-	echo "pre-commit: bun is required" >&2
-	exit 1
-}
-command -v gitleaks >/dev/null 2>&1 || {
-	echo "pre-commit: gitleaks is required" >&2
-	exit 1
-}
+# S1 + S2 + L1 + G1: checks the Git index snapshot, not the working tree.
+set -euo pipefail
+
+for tool in git bun gitleaks; do
+	command -v "$tool" >/dev/null 2>&1 || {
+		echo "pre-commit: $tool is required" >&2
+		exit 1
+	}
+done
+
+bun fmt --staged --no-script
+bun lint --staged --no-script --max-warnings=0
 
 snapshot=
 cleanup() {
@@ -30,9 +29,8 @@ trap "exit 143" TERM
 trap "exit 129" HUP
 
 snapshot=$(mktemp -d "${TMPDIR:-/tmp}/matrix-index-XXXXXX")
-# gitleaks reads the commit index. Strip Git's hook environment only after it.
-gitleaks protect --staged --no-banner
-git checkout-index --all --prefix="$snapshot/"
+gitleaks git --staged --no-banner --redact
+git checkout-index --all --force --prefix="$snapshot/"
 repo=$(git rev-parse --show-toplevel)
 
 if [ ! -d "$repo/node_modules" ]; then
@@ -48,13 +46,8 @@ if ! cmp -s "$snapshot/package.json" "$repo/package.json" || ! cmp -s "$snapshot
 	exit 1
 fi
 
-mkdir "$snapshot/node_modules"
-for entry in "$repo/node_modules"/*; do
-	[ -e "$entry" ] || continue
-	ln -s "$entry" "$snapshot/node_modules/${entry##*/}"
-done
-ln -s "$repo/node_modules/.bin" "$snapshot/node_modules/.bin"
-mkdir -p "$snapshot/node_modules/.vite" "$snapshot/node_modules/.vitest" "$snapshot/.cache"
+ln -s "$repo/node_modules" "$snapshot/node_modules"
+mkdir -p "$snapshot/.cache"
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX
 unset GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
 export XDG_CACHE_HOME="$snapshot/.cache"

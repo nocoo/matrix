@@ -36,6 +36,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Outlet, useLocation, useNavigate } from "react-router";
+
 import sidebarBg from "@/assets/bg.jpg";
 import { HexlyLink } from "@/components/HexlyLink";
 import { Github } from "@/components/icons/github";

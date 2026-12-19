@@ -4,12 +4,7 @@
 
 export { ASCII_CHARS, AsciiBox } from "./AsciiBox";
 // Data visualization components
-export {
-	ActivityHeatmap,
-	ArchiveHeatmap,
-	TrendChart,
-	TrendMonitor,
-} from "./DataVizComponents";
+export { ActivityHeatmap, ArchiveHeatmap, TrendChart, TrendMonitor } from "./DataVizComponents";
 export type { MatrixButtonProps } from "./MatrixButton";
 export { MatrixButton } from "./MatrixButton";
 
@@ -33,11 +28,7 @@ export {
 } from "./MatrixExtras";
 export { MatrixShell } from "./MatrixShell";
 // Pure utility functions (separated for react-refresh compatibility)
-export {
-	shouldFetchGithubStars,
-	shouldRunLiveSniffer,
-	shouldScrambleText,
-} from "./matrix-utils";
+export { shouldFetchGithubStars, shouldRunLiveSniffer, shouldScrambleText } from "./matrix-utils";
 // Runner-specific components
 export {
 	AddTaskModal,

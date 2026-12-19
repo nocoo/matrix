@@ -78,7 +78,7 @@ bun run preview
 bun run test src/test/components/MatrixButton.test.tsx
 ```
 
-测试使用 Vitest、jsdom 和 Testing Library。可用 `bun run test:coverage` 查看可复用 UI 组件与 `src/lib/` 工具函数的报告；当前没有独立的 API 或浏览器端到端测试入口。
+测试使用 Bun Test。可用 `bun run test:coverage` 查看 `src/lib/`、`src/models/` 与 `src/components/ui/matrix-utils.ts` 的覆盖率报告；浏览器端到端测试入口为 `bun run test:e2e`（Playwright）。
 
 ## 技术栈
 
@@ -92,7 +92,7 @@ bun run test src/test/components/MatrixButton.test.tsx
 | 应用与路由 | React、TypeScript、React Router                                              |
 | 视觉与图表 | Tailwind CSS、原生 SVG / Canvas、Lucide                                      |
 | 国际化     | i18next、react-i18next                                                       |
-| 开发与托管 | Vite / SWC、Bun、Biome、Vitest、Testing Library、Cloudflare Workers 静态资源 |
+| 开发与托管 | Vite / SWC、Bun（`bun check` / `bun lint` / `bun fmt` / `bun test`）、Cloudflare Workers 静态资源 |
 
 ## 文档
 

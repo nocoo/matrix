@@ -2,6 +2,7 @@
 // Composes model logic with data source — View consumes this hook only.
 
 import { useCallback, useMemo, useState } from "react";
+
 import {
 	lifeAiActivityBreakdown,
 	lifeAiHeartRateSlots,
@@ -26,8 +27,8 @@ export function useLifeAiViewModel() {
 	const sleepSlots = lifeAiSleepSlots;
 	const heartRateSlots = lifeAiHeartRateSlots;
 
-	const activeEventCount = useMemo(() => countActiveEvents(timeline), []);
-	const totalCalories = useMemo(() => computeTotalCalories(timeline), []);
+	const activeEventCount = useMemo(() => countActiveEvents(timeline), [timeline]);
+	const totalCalories = useMemo(() => computeTotalCalories(timeline), [timeline]);
 
 	const goToPrevDay = useCallback(() => setSelectedDate((d) => shiftDate(d, -1)), []);
 	const goToNextDay = useCallback(() => setSelectedDate((d) => shiftDate(d, 1)), []);

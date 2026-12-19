@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+
 import { MatrixButton } from "@/components/ui/MatrixButton";
 import { MatrixRain, ScrambleText, TypewriterText } from "@/components/ui/MatrixExtras";
 

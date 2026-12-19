@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+
 import { AsciiBox } from "@/components/ui/AsciiBox";
 import { MatrixButton } from "@/components/ui/MatrixButton";
 import { DecodingText } from "@/components/ui/MatrixExtras";

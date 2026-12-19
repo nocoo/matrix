@@ -52,11 +52,11 @@ trap cleanup EXIT
 WORKTREE=$(mktemp -d "${TMPDIR:-/tmp}/matrix-l1-gate-XXXXXX")
 git -C "$ROOT" worktree add --detach "$WORKTREE" HEAD >/dev/null
 sync_gate_files() {
-	mkdir -p "$WORKTREE/scripts" "$WORKTREE/.husky"
-	for sync in scripts/l1-index-gate.sh scripts/l1-gate-self-test.sh .husky/pre-commit; do
+	mkdir -p "$WORKTREE/scripts" "$WORKTREE/.githooks"
+	for sync in scripts/l1-index-gate.sh scripts/l1-gate-self-test.sh .githooks/pre-commit; do
 		cp "$ROOT/$sync" "$WORKTREE/$sync"
 	done
-	chmod +x "$WORKTREE/scripts/l1-index-gate.sh" "$WORKTREE/scripts/l1-gate-self-test.sh"
+	chmod +x "$WORKTREE/scripts/l1-index-gate.sh" "$WORKTREE/scripts/l1-gate-self-test.sh" "$WORKTREE/.githooks/pre-commit"
 }
 sync_gate_files
 if [ ! -d "$ROOT/node_modules" ]; then
@@ -90,7 +90,9 @@ run_hook() {
 		env -u GIT_DIR -u GIT_WORK_TREE \
 			MATRIX_L1_GATE_TIMEOUT_PROBE="${MATRIX_L1_GATE_TIMEOUT_PROBE:-}" \
 			L1_PRECOMMIT_TIMEOUT_SEC="${L1_PRECOMMIT_TIMEOUT_SEC:-}" \
-			bash .husky/pre-commit
+			L1_MIN_LINES="${L1_MIN_LINES:-}" \
+			L1_MIN_FUNCTIONS="${L1_MIN_FUNCTIONS:-}" \
+			bash .githooks/pre-commit
 	)
 }
 
@@ -145,14 +147,13 @@ probe_ut_fail() {
 }
 
 probe_coverage_insufficient() {
-	wt perl -i -pe 's/branches: 85/branches: 100/' vitest.config.ts
-	wt git add vitest.config.ts
+	wt bash -c 'printf "%s\n" "export function l1UncoveredLineProbe(x: number): number { if (x > 0) return x; return 0; }" >> src/lib/utils.ts'
+	wt git add src/lib/utils.ts
 }
 
 probe_coverage_functions_only() {
-	wt perl -i -pe 's/functions: 90/functions: 100/' vitest.config.ts
 	wt bash -c 'printf "%s\n" "export function l1UncoveredGateProbe(): string { return \"probe\"; }" >> src/lib/utils.ts'
-	wt git add vitest.config.ts src/lib/utils.ts
+	wt git add src/lib/utils.ts
 }
 
 probe_lint_error() {
@@ -160,10 +161,10 @@ probe_lint_error() {
 	wt git add src/lib/utils.ts
 }
 
-probe_biome_warning_only() {
+probe_lint_warning_only() {
 	wt bash -c 'cat >> src/lib/utils.ts << EOF
 
-export function l1BiomeWarningOnlyProbe(): string {
+export function l1LintWarningOnlyProbe(): string {
 	// @ts-ignore
 	return 1 as unknown as string;
 }
@@ -205,7 +206,7 @@ probe_missing_gitleaks() {
 }
 
 probe_missing_coverage_report() {
-	wt sed -i 's/vitest run --coverage/vitest run/' package.json
+	wt perl -i -pe 's/bun test src\/test --coverage.*/bun test src\/test",/' package.json
 	wt git add package.json
 }
 
@@ -213,13 +214,13 @@ log "=== L1 pre-commit gate self-test (worktree) ==="
 
 expect_accept healthy
 expect_reject ut-fail probe_ut_fail
-expect_reject coverage-all probe_coverage_insufficient
-expect_reject coverage-functions-only probe_coverage_functions_only
+L1_MIN_LINES=100 expect_reject coverage-all probe_coverage_insufficient
+L1_MIN_FUNCTIONS=100 expect_reject coverage-functions-only probe_coverage_functions_only
 expect_reject lint-error probe_lint_error
-expect_reject biome-warning-only probe_biome_warning_only
+expect_reject lint-warning-only probe_lint_warning_only
 expect_reject type-error probe_type_error
-expect_reject vitest-only probe_test_only
-expect_reject vitest-skip probe_test_skip
+expect_reject bun-test-only probe_test_only
+expect_reject bun-test-skip probe_test_skip
 expect_reject index-bad-worktree-good probe_index_not_worktree
 expect_reject missing-coverage-report probe_missing_coverage_report
 

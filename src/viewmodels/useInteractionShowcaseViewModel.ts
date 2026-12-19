@@ -2,6 +2,7 @@
 // Composes model logic with data source — View consumes this hook only.
 
 import { useCallback, useMemo, useState } from "react";
+
 import { showcaseDialogs, showcaseToasts } from "@/data/mock";
 import { ALL_TOAST_VARIANTS, toastVariantLabel } from "@/models/interaction-showcase";
 import type { ShowcaseDialog, ShowcaseToast } from "@/models/types";

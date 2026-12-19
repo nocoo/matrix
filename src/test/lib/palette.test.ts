@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { CHART_COLORS, chartNegative, chartPositive, withAlpha } from "@/lib/palette";
 
 describe("palette", () => {

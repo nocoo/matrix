@@ -6,9 +6,9 @@ Docs: [README](README.md) · [Design & Release](docs/01-design-contract.md) · [
 ## Commands & Pitfalls
 
 - Local dev: `https://matrix.dev.hexly.ai` (`localhost:7013`); no accounts or env vars needed. Cloudflare CLI (`cf@1.0.0`) commands: `bun run dev` / `cf dev` (local dev via `@cloudflare/vite-plugin`), `bun run cf:typegen` (`cf workers types` -> `.cloudflare/types/index.d.ts`), `bun run build` (`cf build` -> `.cloudflare/output`), `bun run deploy:check` (`cf deploy --prebuilt --dry-run`), `bun run deploy` (`cf deploy --prebuilt`).
+- Bun 1.5 native checks (`bunfig.toml`): `bun run typecheck` (`cf workers types && bun check --no-script -b`), `bun run format` (`bun fmt --check --no-script`), `bun run lint` (`bun lint --no-script --max-warnings=0`), `bun run check` (format + lint + typecheck), `bun run test` / `bun run test:coverage` (`bun test src/test`).
 - Unit tests: mock animated text/rain (`ScrambleText`, `DecodingText`, `TypewriterText`, `MatrixRain`); `bun run test:e2e` targets `.cloudflare/output` via `vite preview`.
-- Hooks (`bun run prepare`): `bun run gate:l1-self-test` probes pre-commit isolation (`L1_PRECOMMIT_TIMEOUT_SEC`, default `30`s).
-- Pre-push pitfall: `.husky/pre-push` omits `set -e`, so `osv-scanner` can mask prior failures ([quality gates](docs/02-quality-gates.md)).
+- Hooks (`.githooks/`, enable with `git config core.hooksPath .githooks`): `pre-commit` runs staged `bun fmt`/`bun lint`, `gitleaks git --staged`, and snapshot `scripts/l1-index-gate.sh` (`L1_PRECOMMIT_TIMEOUT_SEC`, default `30`s); `pre-push` runs `set -euo pipefail` before `build`, `test:coverage`, `format`, `lint`, and `osv-scanner`. `bun run gate:l1-self-test` probes pre-commit isolation.
 
 ## Invariants
 
@@ -17,7 +17,7 @@ Docs: [README](README.md) · [Design & Release](docs/01-design-contract.md) · [
 - Dark-only green-on-black UI: no grayscale hints or cross-color dialogs; keep rects/radios/spinners/thumbs square (`rounded-full` for circles).
 - Use `MatrixSelect` (no `<select>`); preserve portals, `MatrixButton` `forwardRef`, and `default/header/small` sizes ([design](docs/01-design-contract.md)).
 - Tailwind v4 uses `@tailwindcss/vite` and `@theme` in `src/index.css` (no `tailwind.config.ts`); preserve Matrix tokens and sidebar treatment.
-- Root `package.json` is the sole displayed version via `__APP_VERSION__` (`vite.config.ts`, mirrored in `vitest.config.ts`).
+- Root `package.json` is the sole displayed version via `__APP_VERSION__` (`vite.config.ts`).
 - `/api/live` is served by Vite in dev, emitted to `.cloudflare/output/v1/workers/default/assets/api/live` by `cf build`, and returned as `no-store` JSON by `worker.ts` with SPA fallback ([cloudflare.config.ts](cloudflare.config.ts)).
 - `main` push deploys `theme-matrix` ([pipeline.yml](.github/workflows/pipeline.yml), `matrix.hexly.ai`); authorized releases sync changelog and tag `vX.Y.Z`.
 
@@ -26,4 +26,6 @@ Docs: [README](README.md) · [Design & Release](docs/01-design-contract.md) · [
 Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.yml), `quality / Z1: Gate` required on `main`).
 
 - `L2 Runtime`: `N/A` (static asset Worker); `L3 Integration`: `planned` (no Worker HTTP E2E yet).
-- `L1 Unit`: 90/85/90/90 (st/br/fn/ln) in `vitest.config.ts` on `src/lib/**`, `src/models/**` (excl. types/fixtures), and `matrix-utils.ts`; UI excluded.
+- `L1 Unit`: aggregate `>= 90%` lines and `>= 90%` functions via `bun-test` (`lcov_gate.ts`) with unimported-file check on `src/lib/**`, `src/models/**` (excl. types/fixtures), and `matrix-utils.ts`; UI excluded. Bun 1.5 LCOV omits `BRF/BRH` branch records and ignores `/* v8 ignore */`.
+- `S2 Lint` gaps vs Biome: `bun lint` has no `css/*`, `html/*`, or `performance/noDelete` rules; `security/noSecrets` is enforced by `G1` (`gitleaks`).
+- `tsconfig.app.json` excludes `src/test` and `**/*.test.{ts,tsx}` so `@types/bun` globals (`tsconfig.test.json`) do not leak into browser app code.
