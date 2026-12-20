@@ -92,7 +92,7 @@ bun run test src/test/components/MatrixButton.test.tsx
 | 应用与路由 | React、TypeScript、React Router                                              |
 | 视觉与图表 | Tailwind CSS、原生 SVG / Canvas、Lucide                                      |
 | 国际化     | i18next、react-i18next                                                       |
-| 开发与托管 | Vite / SWC、Bun（`bun check` / `bun lint` / `bun fmt` / `bun test`）、Cloudflare Workers 静态资源 |
+| 开发与托管 | Vite / Oxc、Bun（`bun check` / `bun lint` / `bun fmt` / `bun test`）、Cloudflare Workers 静态资源 |
 
 ## 文档
 

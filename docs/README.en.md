@@ -92,7 +92,7 @@ Tests use Bun Test. Run `bun run test:coverage` for a report on `src/lib/`, `src
 | Application and routing | React, TypeScript, React Router                                                   |
 | Visuals and charts      | Tailwind CSS, native SVG / Canvas, Lucide                                         |
 | Localization            | i18next, react-i18next                                                            |
-| Development and hosting | Vite / SWC, Bun (`bun check` / `bun lint` / `bun fmt` / `bun test`), Cloudflare Workers static assets |
+| Development and hosting | Vite / Oxc, Bun (`bun check` / `bun lint` / `bun fmt` / `bun test`), Cloudflare Workers static assets |
 
 ## Documentation
 
