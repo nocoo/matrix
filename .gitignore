@@ -28,7 +28,6 @@ playwright/.cache/
 *.njsproj
 *.sln
 *.sw?
-bg.jpg
 
 # cloudflare files
 .cloudflare/
