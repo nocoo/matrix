@@ -20,7 +20,6 @@
 	},
 	"include": [
 		"cloudflare.config.ts",
-		"worker.ts",
 		"vite.config.ts",
 		"playwright.config.ts",
 		".cloudflare/types/index.d.ts"

@@ -13,7 +13,6 @@ function liveEndpointPlugin(): Plugin {
 		const { version } = JSON.parse(readFileSync(path.resolve(__dirname, "package.json"), "utf-8"));
 		return version as string;
 	};
-	const metadata = () => JSON.stringify({ status: "ok", name: "matrix", version: readVersion() });
 	const staticLive = () => JSON.stringify({ status: "ok", version: readVersion() });
 
 	return {
@@ -26,9 +25,9 @@ function liveEndpointPlugin(): Plugin {
 				res.end(req.method === "HEAD" ? undefined : staticLive());
 			});
 			server.middlewares.use("/api/live", (_req, res) => {
-				res.setHeader("Content-Type", "application/json; charset=utf-8");
-				res.setHeader("Cache-Control", "no-store");
-				res.end(metadata());
+				res.statusCode = 301;
+				res.setHeader("Location", "/live.json");
+				res.end();
 			});
 		},
 		generateBundle() {
@@ -39,11 +38,6 @@ function liveEndpointPlugin(): Plugin {
 				type: "asset",
 				fileName: "live.json",
 				source: staticLive(),
-			});
-			this.emitFile({
-				type: "asset",
-				fileName: "api/live",
-				source: `${metadata()}\n`,
 			});
 		},
 	};

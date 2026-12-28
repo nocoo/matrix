@@ -18,7 +18,7 @@ Docs: [README](README.md) · [Design & Release](docs/01-design-contract.md) · [
 - Use `MatrixSelect` (no `<select>`); preserve portals, `MatrixButton` `forwardRef`, and `default/header/small` sizes ([design](docs/01-design-contract.md)).
 - Tailwind v4 uses `@tailwindcss/vite` and `@theme` in `src/index.css` (no `tailwind.config.ts`); preserve Matrix tokens and sidebar treatment.
 - Root `package.json` is the sole displayed version via `__APP_VERSION__` (`vite.config.ts`).
-- For `/live.json` or `/api/live` and monitoring setup, use `system1-live`. Static `live.json` is emitted to `.cloudflare/output/v1/workers/default/assets/live.json` and served directly by Cloudflare Static Assets (`runWorkerFirst: ["/api/live"]`, `Cache-Control: no-store`, `X-Robots-Tag: noindex`); `/api/live` remains active via `worker.ts` + `assets/api/live` with SPA fallback ([cloudflare.config.ts](cloudflare.config.ts)).
+- For `/live.json` and monitoring setup, use `system1-live`. Static `live.json` is emitted to `.cloudflare/output/v1/workers/default/assets/live.json` and served directly by Cloudflare Static Assets (0 Worker invocations, no Worker entrypoint, `Cache-Control: no-store`, `X-Robots-Tag: noindex`); legacy `/api/live` returns `301 -> /live.json` via `public/_redirects` with SPA fallback ([cloudflare.config.ts](cloudflare.config.ts)).
 - `main` push deploys `theme-matrix` ([pipeline.yml](.github/workflows/pipeline.yml), `matrix.hexly.ai`); authorized releases sync changelog and tag `vX.Y.Z`.
 
 ## Quality Exceptions

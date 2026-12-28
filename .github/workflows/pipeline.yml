@@ -42,9 +42,15 @@ jobs:
       timeout-minutes: 15
       verify-command: |
         EXPECTED=$(jq -r .version package.json)
-        HTTP=$(curl -fsS -o /tmp/live.json -w "%{http_code}" https://matrix.hexly.ai/api/live || echo "000")
+        HTTP=$(curl -fsS --max-redirs 0 -D /tmp/live.hdr -o /tmp/live.json -w "%{http_code}" https://matrix.hexly.ai/live.json || echo "000")
         test "$HTTP" = "200"
-        jq -e --arg v "$EXPECTED" '.status == "ok" and .name == "matrix" and .version == $v' /tmp/live.json
+        jq -e --arg v "$EXPECTED" '.status == "ok" and .version == $v' /tmp/live.json
+        grep -Eiq '^content-type:[[:space:]]*application/json;[[:space:]]*charset=utf-8[[:space:]]*$' /tmp/live.hdr
+        grep -Eiq '^cache-control:.*\bno-store\b' /tmp/live.hdr
+        grep -Eiq '^x-robots-tag:.*\bnoindex\b' /tmp/live.hdr
+        REDIR=$(curl -sS --max-redirs 0 -D /tmp/redir.hdr -o /dev/null -w "%{http_code}" https://matrix.hexly.ai/api/live || echo "000")
+        test "$REDIR" = "301"
+        grep -Eiq '^location:[[:space:]]*(https://matrix\.hexly\.ai)?/live\.json[[:space:]]*$' /tmp/redir.hdr
         HOME_HTTP=$(curl -fsS -o /dev/null -w "%{http_code}" https://matrix.hexly.ai/ || echo "000")
         test "$HOME_HTTP" = "200"
       verify-retries: 6
