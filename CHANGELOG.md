@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.11] - 2026-12-28
+
+### Added
+
+- Static `GET /live.json` health endpoint emitted at build output root with `Content-Type: application/json; charset=utf-8`, `Cache-Control: no-store`, and `X-Robots-Tag: noindex`, served directly by Cloudflare Static Assets (`runWorkerFirst: ["/api/live"]`) while keeping `/api/live` active.
+
+### Changed
+
+- Narrowed `cloudflare.config.ts` `runWorkerFirst` from `true` to `["/api/live"]` so static assets and `/live.json` bypass the Worker.
+- Bumped `nocoo/base-ci` pin to `v2026.29` and included routine dependency upgrades (`vite`, `@cloudflare/vite-plugin`, `lucide-react`, `i18next`, `react-i18next`, `react-router`, `@playwright/test`).
+
 ## [1.3.10] - 2026-12-21
 
 ### Changed
