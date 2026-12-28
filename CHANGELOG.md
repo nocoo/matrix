@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.12] - 2026-12-28
+
+### Changed
+
+- Retired legacy `/api/live` shim Worker (`worker.ts`), `runWorkerFirst`, and static `api/live`; `/api/live` now returns HTTP `301` to `/live.json` via `public/_redirects` at Cloudflare Static Assets with zero Worker invocations.
+- Updated CI deployment verification and smoke tests to assert `/live.json` (`200`) and `/api/live` (`301 -> /live.json`).
+
 ## [1.3.11] - 2026-12-28
 
 ### Added
