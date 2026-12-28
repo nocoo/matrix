@@ -9,14 +9,22 @@ import { defineConfig, type Plugin } from "vite";
 const pkg = JSON.parse(readFileSync(path.resolve(__dirname, "package.json"), "utf-8"));
 
 function liveEndpointPlugin(): Plugin {
-	const metadata = () => {
+	const readVersion = () => {
 		const { version } = JSON.parse(readFileSync(path.resolve(__dirname, "package.json"), "utf-8"));
-		return JSON.stringify({ status: "ok", name: "matrix", version });
+		return version as string;
 	};
+	const metadata = () => JSON.stringify({ status: "ok", name: "matrix", version: readVersion() });
+	const staticLive = () => JSON.stringify({ status: "ok", version: readVersion() });
 
 	return {
 		name: "live-endpoint",
 		configureServer(server) {
+			server.middlewares.use("/live.json", (req, res) => {
+				res.setHeader("Content-Type", "application/json; charset=utf-8");
+				res.setHeader("Cache-Control", "no-store");
+				res.setHeader("X-Robots-Tag", "noindex");
+				res.end(req.method === "HEAD" ? undefined : staticLive());
+			});
 			server.middlewares.use("/api/live", (_req, res) => {
 				res.setHeader("Content-Type", "application/json; charset=utf-8");
 				res.setHeader("Cache-Control", "no-store");
@@ -27,6 +35,11 @@ function liveEndpointPlugin(): Plugin {
 			if (this.environment?.name && this.environment.name !== "client") {
 				return;
 			}
+			this.emitFile({
+				type: "asset",
+				fileName: "live.json",
+				source: staticLive(),
+			});
 			this.emitFile({
 				type: "asset",
 				fileName: "api/live",

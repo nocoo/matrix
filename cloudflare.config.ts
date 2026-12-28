@@ -9,7 +9,7 @@ export default defineConfig({
 		previewUrls: false,
 		assets: {
 			notFoundHandling: "single-page-application",
-			runWorkerFirst: true,
+			runWorkerFirst: ["/api/live"],
 		},
 		domains: ["matrix.hexly.ai"],
 		env: {
